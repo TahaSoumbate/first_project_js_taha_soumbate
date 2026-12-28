@@ -1,8 +1,20 @@
+let users = [];
+
+class User {
+  constructor(fullName, email, age, password) {
+    this.fullName = fullName;
+    this.email = email;
+    this.age = age;
+    this.password = password;
+    this.balance = 0;
+    this.history = [];
+  }
+}
+
 while (true) {
   let choice = Number(prompt("Welcome to soumbate Bank \n1. Sign up\n2. Log in\n3. Change password\n4. exit"));
 
-  //let test =    "Welcome to soumbate Bank \n1. Sign up\n2. Log in\n3. Change password"
-  //console.log(test);
+  
   switch (choice) {
     case 1:
       console.log("Sign up");
@@ -23,3 +35,7 @@ while (true) {
   }
   
 }
+
+
+
+
