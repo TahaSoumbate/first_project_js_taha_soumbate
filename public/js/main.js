@@ -74,34 +74,36 @@ let age;
   }
 
     while (true) {
-    age = Number(prompt("Enter your age:",18));
+  age = prompt("Enter your age:",18);
 
-    if (age === null || age === "exit") {
-      return;
-    }
-
-    if (age.includes(" ")) {
-      console.log("Age must not contain spaces");
-      continue;
-    }
-
-    if (age.length === 0 || age.length >= 3) {
-      console.log("Age must contain 1 or 2 digits");
-      continue;
-    }
-
-    if (!/^[0-9]+$/.test(age)) {
-      console.log("Age must contain only digits");
-      continue;
-    }
-
-    if (age <= 18) {
-      alert("You must be older than 18 to create an account");
-      return;
-    }
-
-    break;
+  if (age === null || age === "exit") {
+    return;
   }
+
+  if (age.includes(" ")) {
+    console.log("Age must not contain spaces");
+    continue;
+  }
+
+  if (age.length === 0 || age.length >= 3) {
+    console.log("Age must contain 1 or 2 digits");
+    continue;
+  }
+
+  if (!/^[0-9]+$/.test(age)) {
+    console.log("Age must contain only digits");
+    continue;
+  }
+
+  age = Number(age);
+
+  if (age <= 17) {
+    alert("You must be older than 18 to create an account");
+    return;
+  }
+
+  break;
+}
 
 
 alert(`Full name: ${Namefull}\nEmail: ${email}\n Age: ${age}`);};
