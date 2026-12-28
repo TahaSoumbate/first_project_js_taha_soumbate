@@ -188,7 +188,7 @@ let logIn = () => {
   }
 
   while (true) {
-    password = prompt("Enter your password:", "1234567@");
+    password = prompt("Enter your password:");
 
     if (password === null || password === "exit") {
       return;
@@ -210,62 +210,6 @@ Your balance: ${currentUser.balance} MAD`);
 };
 
 let changePassword = () => {
-  let email;
-  let currentUser;
-  let newPassword;
-  let passwordConfirmed;
-  let specialChars = ["@", "#", "-", "+", "*", "/"];
-
-  while (true) {
-    email = prompt("Enter your registered email:", "taha@gmail.com");
-
-    if (email === null || email === "exit") {
-      return;
-    }
-
-    email = email.trim().toLowerCase();
-
-    currentUser = users.find((user) => user.email === email);
-
-    if (!currentUser) {
-      alert("Email does not exist");
-      continue;
-    }
-
-    break;
-  }
-
-    while (true) {
-    newPassword = prompt("Enter your new password:");
-
-    if (newPassword === null || newPassword === "exit") {
-      return;
-    }
-
-    if (newPassword.includes(" ")) {
-      alert("Password must not contain spaces");
-      continue;
-    }
-
-    if (newPassword.length < 7) {
-      alert("Password must contain at least 7 characters");
-      continue;
-    }
-
-    if (!specialChars.some((char) => newPassword.includes(char))) {
-      alert("Password must contain at least one special character: @ # - + * /");
-      continue;
-    }
-
-    if (newPassword === currentUser.password) {
-      alert("New password must be different from the old password");
-      continue;
-    }
-
-    break;
-  }
-
-  let changePassword = () => {
   let email;
   let currentUser;
   let newPassword;
@@ -339,8 +283,6 @@ let changePassword = () => {
   currentUser.password = newPassword;
 
   alert("Password changed successfully!");
-};
-
 };
 
 
