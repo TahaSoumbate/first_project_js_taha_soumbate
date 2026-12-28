@@ -12,19 +12,41 @@ class User {
 }
 
 let signUp = () => {
-  let Namefull = prompt("Enter your full name:");
+  let Namefull;
 
-  if (Namefull === null || Namefull === "exit") {
-    return;
+  while (true) {
+    Namefull = prompt("Enter your full name:");
+
+    if (Namefull === null || Namefull === "exit") {
+      return;
+    }
+
+    Namefull = Namefull.trim();
+
+    if (Namefull.replaceAll(" ", "").length < 5) {
+      console.log("Name must contain at least 5 letters");
+      continue;
+    }
+
+    if (!/^[a-zA-Z ]+$/.test(Namefull)) {
+      console.log("Name must contain only letters and spaces");
+      continue;
+    }
+
+    Namefull = Namefull.toLowerCase()
+      .split(" ")
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(" ");
+
+    break;
   }
 
-  console.log(Namefull);
-}
+  alert(Namefull);
+};
 
 while (true) {
   let choice = Number(prompt("Welcome to soumbate Bank \n1. Sign up\n2. Log in\n3. Change password\n4. exit"));
 
-  
   switch (choice) {
     case 1:
       signUp();
@@ -43,9 +65,4 @@ while (true) {
     default:
       console.log("Invalid choice");
   }
-  
 }
-
-
-
-
