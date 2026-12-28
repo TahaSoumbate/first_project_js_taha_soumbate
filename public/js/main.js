@@ -18,7 +18,7 @@ let age;
 
 
   while (true) {
-    Namefull = prompt("Enter your full name:");
+    Namefull = prompt("Enter your full name:","taha soumbate");
 
     if (Namefull === null || Namefull === "exit") {
       return;
@@ -45,7 +45,7 @@ let age;
   }
 
   while (true) {
-    email = prompt("Enter your email:");
+    email = prompt("Enter your email:","taha@gmail.com");
 
     if (email === null || email === "exit") {
       return;
@@ -74,7 +74,7 @@ let age;
   }
 
     while (true) {
-    age = Number(prompt("Enter your age:"));
+    age = Number(prompt("Enter your age:",18));
 
     if (age === null || age === "exit") {
       return;
@@ -95,7 +95,10 @@ let age;
       continue;
     }
 
-    
+    if (age <= 18) {
+      alert("You must be older than 18 to create an account");
+      return;
+    }
 
     break;
   }
