@@ -207,8 +207,7 @@ let logIn = () => {
 Welcome back ${currentUser.Namefull}
 
 Your balance: ${currentUser.balance} MAD`);
-bankMenu(currentUser);
-
+  bankMenu(currentUser);
 };
 
 let changePassword = () => {
@@ -318,11 +317,11 @@ let deposit = (currentUser) => {
     currentUser.balance = Number(currentUser.balance.toFixed(2));
 
     currentUser.history.push({
-  type: "Deposit",
-  amount: amount,
-  balance: currentUser.balance,
-  date: new Date().toLocaleString()
-});
+      type: "Deposit",
+      amount: amount,
+      balance: currentUser.balance,
+      date: new Date().toLocaleString(),
+    });
 
     alert(`Deposit successful!
 
@@ -333,6 +332,58 @@ New balance: ${currentUser.balance} MAD`);
   }
 };
 
+let withdraw = (currentUser) => {
+  let amount;
+
+  if (currentUser.balance <= 0) {
+    alert("You have no money in your account!");
+    return;
+  }
+
+  while (true) {
+    amount = prompt(`Available balance: ${currentUser.balance} MAD
+
+Enter the amount to withdraw:`);
+
+    if (amount === null || amount === "exit") {
+      return;
+    }
+
+    if (!/^[0-9]+(\.[0-9]{1,2})?$/.test(amount)) {
+      alert("Please enter a valid amount");
+      continue;
+    }
+
+    amount = Number(amount);
+
+    if (amount <= 0) {
+      alert("Amount must be greater than 0");
+      continue;
+    }
+
+    if (amount > currentUser.balance) {
+      alert("Insufficient balance!");
+      continue;
+    }
+
+    currentUser.balance -= amount;
+    currentUser.balance = Number(currentUser.balance.toFixed(2));
+
+    currentUser.history.push({
+      type: "Withdrawal",
+      amount: amount,
+      balance: currentUser.balance,
+      date: new Date().toLocaleString(),
+    });
+
+    alert(`Withdrawal successful!
+
+Amount withdrawn: ${amount} MAD
+New balance: ${currentUser.balance} MAD`);
+
+    break;
+  }
+};
 
 let bankMenu = (currentUser) => {
   while (true) {
@@ -362,7 +413,7 @@ Choose a service:`);
         return;
 
       case 2:
-        alert("Withdraw money");
+        withdraw(currentUser);
         break;
 
       case 3:
@@ -392,7 +443,7 @@ while (true) {
 
   switch (choice) {
     case 1:
-        alert("Signup started");
+      alert("Signup started");
       signUp();
       break;
 
