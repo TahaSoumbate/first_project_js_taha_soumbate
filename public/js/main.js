@@ -14,11 +14,12 @@ class User {
 let signUp = () => {
   let Namefull;
   let email;
-let age;
-
-
+  let age;
+let password;
+let passwordConfirmed;
+let specialChars = ["@", "#", "-", "+", "*", "/"];
   while (true) {
-    Namefull = prompt("Enter your full name:","taha soumbate");
+    Namefull = prompt("Enter your full name:", "taha soumbate");
 
     if (Namefull === null || Namefull === "exit") {
       return;
@@ -45,7 +46,7 @@ let age;
   }
 
   while (true) {
-    email = prompt("Enter your email:","taha@gmail.com");
+    email = prompt("Enter your email:", "taha@gmail.com");
 
     if (email === null || email === "exit") {
       return;
@@ -73,40 +74,76 @@ let age;
     break;
   }
 
-    while (true) {
-  age = prompt("Enter your age:",18);
+  while (true) {
+    age = prompt("Enter your age:", 18);
 
-  if (age === null || age === "exit") {
+    if (age === null || age === "exit") {
+      return;
+    }
+
+    if (age.includes(" ")) {
+      console.log("Age must not contain spaces");
+      continue;
+    }
+
+    if (age.length === 0 || age.length >= 3) {
+      console.log("Age must contain 1 or 2 digits");
+      continue;
+    }
+
+    if (!/^[0-9]+$/.test(age)) {
+      console.log("Age must contain only digits");
+      continue;
+    }
+
+    age = Number(age);
+
+    if (age <= 17) {
+      alert("You must be older than 18 to create an account");
+      return;
+    }
+
+    break;
+  }
+
+  while (true) {
+  password = prompt("Enter your password:");
+
+  if (password === null || password === "exit") {
     return;
   }
 
-  if (age.includes(" ")) {
-    console.log("Age must not contain spaces");
+  if (password.includes(" ")) {
+    alert("Password must not contain spaces");
     continue;
   }
 
-  if (age.length === 0 || age.length >= 3) {
-    console.log("Age must contain 1 or 2 digits");
+  if (password.length < 7) {
+    alert("Password must contain at least 7 characters");
     continue;
   }
 
-  if (!/^[0-9]+$/.test(age)) {
-    console.log("Age must contain only digits");
+  if (!specialChars.some((char) => password.includes(char))) {
+    alert("Password must contain at least one special character: @ # - + * /");
     continue;
-  }
-
-  age = Number(age);
-
-  if (age <= 17) {
-    alert("You must be older than 18 to create an account");
-    return;
   }
 
   break;
 }
+while (true) {
+    passwordConfirmed = prompt("Confirm your password:");
 
+if (passwordConfirmed === null || passwordConfirmed === "exit") {
+  return;
+}
 
-alert(`Full name: ${Namefull}\nEmail: ${email}\n Age: ${age}`);};
+if (passwordConfirmed !== password) {
+  alert("Passwords do not match. Registration blocked!");
+  continue;
+}
+  alert(`Full name: ${Namefull}\nEmail: ${email}\n Age: ${age}\n password: ${password}\n passwordConfirmed : ${passwordConfirmed}`);
+};
+}
 
 while (true) {
   let choice = Number(prompt("Welcome to soumbate Bank \n1. Sign up\n2. Log in\n3. Change password\n4. exit"));
