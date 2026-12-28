@@ -8,6 +8,8 @@ class User {
     this.password = password;
     this.balance = 0;
     this.history = [];
+    this.loanAmount = 0;
+    this.loanRemaining = 0;
   }
 }
 
@@ -385,6 +387,75 @@ New balance: ${currentUser.balance} MAD`);
   }
 };
 
+let takeLoan = (currentUser) => {
+  let amount;
+
+  if (currentUser.loanRemaining > 0) {
+    alert(`You already have a loan!
+
+Remaining debt: ${currentUser.loanRemaining} MAD`);
+    return;
+  }
+
+  let maxLoan = Math.floor(Math.round(currentUser.balance * 100) / 5) / 100;
+
+  if (maxLoan <= 0) {
+    alert("Your balance is too low to take a loan!");
+    return;
+  }
+
+  while (true) {
+    amount = prompt(`Available balance: ${currentUser.balance} MAD
+Maximum loan: ${maxLoan} MAD
+
+Enter the amount you want to borrow:`);
+
+    if (amount === null || amount === "exit") {
+      return;
+    }
+
+    if (!/^[0-9]+(\.[0-9]{1,2})?$/.test(amount)) {
+      alert("Please enter a valid amount");
+      continue;
+    }
+
+    amount = Number(amount);
+
+    if (amount <= 0) {
+      alert("Amount must be greater than 0");
+      continue;
+    }
+
+    if (amount > maxLoan) {
+      alert(`You cannot borrow more than ${maxLoan} MAD`);
+      continue;
+    }
+
+    currentUser.loanAmount = amount;
+    currentUser.loanRemaining = amount;
+
+    currentUser.balance += amount;
+    currentUser.balance = Number(currentUser.balance.toFixed(2));
+
+    currentUser.history.push({
+      type: "Loan",
+      amount: amount,
+      balance: currentUser.balance,
+      date: new Date().toLocaleString(),
+    });
+
+    alert(`Loan successful!
+
+Amount borrowed: ${amount} MAD
+New balance: ${currentUser.balance} MAD
+Remaining debt: ${currentUser.loanRemaining} MAD
+
+10% of your original loan will be deducted at each login.`);
+
+    break;
+  }
+};
+
 let bankMenu = (currentUser) => {
   while (true) {
     let choice = prompt(`Welcome to Soumbate Bank
@@ -421,7 +492,7 @@ Choose a service:`);
         break;
 
       case 4:
-        alert("Take a loan");
+        takeLoan(currentUser);
         break;
 
       case 5:
