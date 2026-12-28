@@ -141,6 +141,7 @@ if (passwordConfirmed !== password) {
   alert("Passwords do not match. Registration blocked!");
   continue;
 }
+break;
   alert(`Full name: ${Namefull}\nEmail: ${email}\n Age: ${age}\n password: ${password}\n passwordConfirmed : ${passwordConfirmed}`);
 };
 }
