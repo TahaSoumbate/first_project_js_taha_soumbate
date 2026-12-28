@@ -287,6 +287,53 @@ let changePassword = () => {
   alert("Password changed successfully!");
 };
 
+let deposit = (currentUser) => {
+  let amount;
+
+  while (true) {
+    amount = prompt("Enter the amount to deposit (max 1000 MAD):");
+
+    if (amount === null || amount === "exit") {
+      return;
+    }
+
+    if (!/^[0-9]+(\.[0-9]{1,2})?$/.test(amount)) {
+      alert("Please enter a valid amount");
+      continue;
+    }
+
+    amount = Number(amount);
+
+    if (amount <= 0) {
+      alert("Amount must be greater than 0");
+      continue;
+    }
+
+    if (amount > 1000) {
+      alert("You cannot deposit more than 1000 MAD");
+      continue;
+    }
+
+    currentUser.balance += amount;
+    currentUser.balance = Number(currentUser.balance.toFixed(2));
+
+    currentUser.history.push({
+  type: "Deposit",
+  amount: amount,
+  balance: currentUser.balance,
+  date: new Date().toLocaleString()
+});
+
+    alert(`Deposit successful!
+
+Amount deposited: ${amount} MAD
+New balance: ${currentUser.balance} MAD`);
+
+    break;
+  }
+};
+
+
 let bankMenu = (currentUser) => {
   while (true) {
     let choice = prompt(`Welcome to Soumbate Bank
@@ -319,7 +366,7 @@ Choose a service:`);
         break;
 
       case 3:
-        alert("Deposit money");
+        deposit(currentUser);
         break;
 
       case 4:
