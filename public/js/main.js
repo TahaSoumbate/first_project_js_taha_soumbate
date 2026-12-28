@@ -14,6 +14,9 @@ class User {
 let signUp = () => {
   let Namefull;
   let email;
+let age;
+
+
   while (true) {
     Namefull = prompt("Enter your full name:");
 
@@ -70,7 +73,35 @@ let signUp = () => {
     break;
   }
 
-alert(`Full name: ${Namefull}\nEmail: ${email}`);};
+    while (true) {
+    age = Number(prompt("Enter your age:"));
+
+    if (age === null || age === "exit") {
+      return;
+    }
+
+    if (age.includes(" ")) {
+      console.log("Age must not contain spaces");
+      continue;
+    }
+
+    if (age.length === 0 || age.length >= 3) {
+      console.log("Age must contain 1 or 2 digits");
+      continue;
+    }
+
+    if (!/^[0-9]+$/.test(age)) {
+      console.log("Age must contain only digits");
+      continue;
+    }
+
+    
+
+    break;
+  }
+
+
+alert(`Full name: ${Namefull}\nEmail: ${email}\n Age: ${age}`);};
 
 while (true) {
   let choice = Number(prompt("Welcome to soumbate Bank \n1. Sign up\n2. Log in\n3. Change password\n4. exit"));
