@@ -13,7 +13,7 @@ class User {
 
 let signUp = () => {
   let Namefull;
-
+  let email;
   while (true) {
     Namefull = prompt("Enter your full name:");
 
@@ -41,8 +41,36 @@ let signUp = () => {
     break;
   }
 
-  alert(Namefull);
-};
+  while (true) {
+    email = prompt("Enter your email:");
+
+    if (email === null || email === "exit") {
+      return;
+    }
+
+    email = email.trim().toLowerCase();
+
+    if (email.includes(" ")) {
+      console.log("Email must not contain spaces");
+      continue;
+    }
+
+    if (email.length < 10) {
+      console.log("Email must contain at least 10 characters");
+      continue;
+    }
+    if (email.split("@").length !== 2) {
+      console.log("Email must contain exactly one @");
+      continue;
+    }
+    if (users.some((user) => user.email === email)) {
+      console.log("Email already exists");
+      continue;
+    }
+    break;
+  }
+
+alert(`Full name: ${Namefull}\nEmail: ${email}`);};
 
 while (true) {
   let choice = Number(prompt("Welcome to soumbate Bank \n1. Sign up\n2. Log in\n3. Change password\n4. exit"));
