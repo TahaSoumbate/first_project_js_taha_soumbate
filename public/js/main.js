@@ -15,9 +15,9 @@ let signUp = () => {
   let Namefull;
   let email;
   let age;
-let password;
-let passwordConfirmed;
-let specialChars = ["@", "#", "-", "+", "*", "/"];
+  let password;
+  let passwordConfirmed;
+  let specialChars = ["@", "#", "-", "+", "*", "/"];
   while (true) {
     Namefull = prompt("Enter your full name:", "taha soumbate");
 
@@ -107,58 +107,124 @@ let specialChars = ["@", "#", "-", "+", "*", "/"];
   }
 
   while (true) {
-  password = prompt("Enter your password:","1234567@");
+    password = prompt("Enter your password:", "1234567@");
 
-  if (password === null || password === "exit") {
-    return;
+    if (password === null || password === "exit") {
+      return;
+    }
+
+    if (password.includes(" ")) {
+      alert("Password must not contain spaces");
+      continue;
+    }
+
+    if (password.length < 7) {
+      alert("Password must contain at least 7 characters");
+      continue;
+    }
+
+    if (!specialChars.some((char) => password.includes(char))) {
+      alert("Password must contain at least one special character: @ # - + * /");
+      continue;
+    }
+
+    break;
+  }
+  while (true) {
+    passwordConfirmed = prompt("Confirm your password:", "1234567@");
+
+    if (passwordConfirmed === null || passwordConfirmed === "exit") {
+      return;
+    }
+
+    if (passwordConfirmed !== password) {
+      alert("Passwords do not match. Registration blocked!");
+      continue;
+    }
+    break;
   }
 
-  if (password.includes(" ")) {
-    alert("Password must not contain spaces");
-    continue;
-  }
+  let newUser = new User(Namefull, email, age, password);
 
-  if (password.length < 7) {
-    alert("Password must contain at least 7 characters");
-    continue;
-  }
+  users.push(newUser);
 
-  if (!specialChars.some((char) => password.includes(char))) {
-    alert("Password must contain at least one special character: @ # - + * /");
-    continue;
-  }
-
-  break;
-}
-while (true) {
-    passwordConfirmed = prompt("Confirm your password:","1234567@");
-
-if (passwordConfirmed === null || passwordConfirmed === "exit") {
-  return;
-}
-
-if (passwordConfirmed !== password) {
-  alert("Passwords do not match. Registration blocked!");
-  continue;
-}
-break;
-
-};
-
-let newUser = new User(Namefull, email, age, password);
-
-users.push(newUser);
-
-alert(`Account created successfully!
+  alert(`Account created successfully!
 
 Number of registered users: ${users.length}
 
 Registered users:
-${users.map((user) => `Full name: ${user.Namefull}
+${users
+  .map(
+    (user) => `Full name: ${user.Namefull}
 Email: ${user.email}
 Age: ${user.age}
-Balance: ${user.balance} MAD`).join("\n\n")}`);
-}
+Balance: ${user.balance} MAD`,
+  )
+  .join("\n\n")}`);
+};
+
+let logIn = () => {
+  let email;
+  let password;
+  let currentUser;
+
+  while (true) {
+    email = prompt("Enter your email:","taha@gmail.com");
+
+    if (email === null || email === "exit") {
+      return;
+    }
+
+    email = email.trim().toLowerCase();
+
+    currentUser = users.find((user) => user.email === email);
+
+    if (!currentUser) {
+      alert("Email does not exist");
+      continue;
+    }
+
+    break;
+  }
+
+  while (true) {
+    password = prompt("Enter your password:","1234567@");
+
+    if (password === null || password === "exit") {
+      return;
+    }
+
+    if (password !== currentUser.password) {
+      alert("Incorrect password. Please try again!");
+      continue;
+    }
+
+    break;
+  }
+
+  alert(`Login successful!
+
+Welcome back ${currentUser.Namefull}
+
+Your balance: ${currentUser.balance} MAD`);
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -172,7 +238,7 @@ while (true) {
       break;
 
     case 2:
-      console.log("Log in");
+      logIn() ;
       break;
 
     case 3:
