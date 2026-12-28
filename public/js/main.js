@@ -207,6 +207,8 @@ let logIn = () => {
 Welcome back ${currentUser.Namefull}
 
 Your balance: ${currentUser.balance} MAD`);
+bankMenu(currentUser);
+
 };
 
 let changePassword = () => {
@@ -285,12 +287,65 @@ let changePassword = () => {
   alert("Password changed successfully!");
 };
 
+let bankMenu = (currentUser) => {
+  while (true) {
+    let choice = prompt(`Welcome to Soumbate Bank
+
+Full name: ${currentUser.Namefull}
+Balance: ${currentUser.balance} MAD
+
+1. Logout
+2. Withdraw money
+3. Deposit money
+4. Take a loan
+5. Invest
+6. History
+
+Choose a service:`);
+
+    if (choice === null || choice === "exit") {
+      return;
+    }
+
+    choice = Number(choice);
+
+    switch (choice) {
+      case 1:
+        alert("Logged out successfully!");
+        return;
+
+      case 2:
+        alert("Withdraw money");
+        break;
+
+      case 3:
+        alert("Deposit money");
+        break;
+
+      case 4:
+        alert("Take a loan");
+        break;
+
+      case 5:
+        alert("Invest");
+        break;
+
+      case 6:
+        alert("Transaction history");
+        break;
+
+      default:
+        alert("Invalid choice. Please try again!");
+    }
+  }
+};
 
 while (true) {
   let choice = Number(prompt("Welcome to soumbate Bank \n1. Sign up\n2. Log in\n3. Change password\n4. exit"));
 
   switch (choice) {
     case 1:
+        alert("Signup started");
       signUp();
       break;
 
