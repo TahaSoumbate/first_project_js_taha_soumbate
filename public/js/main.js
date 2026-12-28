@@ -28,12 +28,12 @@ let specialChars = ["@", "#", "-", "+", "*", "/"];
     Namefull = Namefull.trim();
 
     if (Namefull.replaceAll(" ", "").length < 5) {
-      console.log("Name must contain at least 5 letters");
+      alert("Name must contain at least 5 letters");
       continue;
     }
 
     if (!/^[a-zA-Z ]+$/.test(Namefull)) {
-      console.log("Name must contain only letters and spaces");
+      alert("Name must contain only letters and spaces");
       continue;
     }
 
@@ -55,20 +55,20 @@ let specialChars = ["@", "#", "-", "+", "*", "/"];
     email = email.trim().toLowerCase();
 
     if (email.includes(" ")) {
-      console.log("Email must not contain spaces");
+      alert("Email must not contain spaces");
       continue;
     }
 
     if (email.length < 10) {
-      console.log("Email must contain at least 10 characters");
+      alert("Email must contain at least 10 characters");
       continue;
     }
     if (email.split("@").length !== 2) {
-      console.log("Email must contain exactly one @");
+      alert("Email must contain exactly one @");
       continue;
     }
     if (users.some((user) => user.email === email)) {
-      console.log("Email already exists");
+      alert("Email already exists");
       continue;
     }
     break;
@@ -82,17 +82,17 @@ let specialChars = ["@", "#", "-", "+", "*", "/"];
     }
 
     if (age.includes(" ")) {
-      console.log("Age must not contain spaces");
+      alert("Age must not contain spaces");
       continue;
     }
 
     if (age.length === 0 || age.length >= 3) {
-      console.log("Age must contain 1 or 2 digits");
+      alert("Age must contain 1 or 2 digits");
       continue;
     }
 
     if (!/^[0-9]+$/.test(age)) {
-      console.log("Age must contain only digits");
+      alert("Age must contain only digits");
       continue;
     }
 
@@ -107,7 +107,7 @@ let specialChars = ["@", "#", "-", "+", "*", "/"];
   }
 
   while (true) {
-  password = prompt("Enter your password:");
+  password = prompt("Enter your password:","1234567@");
 
   if (password === null || password === "exit") {
     return;
@@ -131,7 +131,7 @@ let specialChars = ["@", "#", "-", "+", "*", "/"];
   break;
 }
 while (true) {
-    passwordConfirmed = prompt("Confirm your password:");
+    passwordConfirmed = prompt("Confirm your password:","1234567@");
 
 if (passwordConfirmed === null || passwordConfirmed === "exit") {
   return;
@@ -142,9 +142,26 @@ if (passwordConfirmed !== password) {
   continue;
 }
 break;
-  alert(`Full name: ${Namefull}\nEmail: ${email}\n Age: ${age}\n password: ${password}\n passwordConfirmed : ${passwordConfirmed}`);
+
 };
+
+let newUser = new User(Namefull, email, age, password);
+
+users.push(newUser);
+
+alert(`Account created successfully!
+
+Number of registered users: ${users.length}
+
+Registered users:
+${users.map((user) => `Full name: ${user.Namefull}
+Email: ${user.email}
+Age: ${user.age}
+Balance: ${user.balance} MAD`).join("\n\n")}`);
 }
+
+
+
 
 while (true) {
   let choice = Number(prompt("Welcome to soumbate Bank \n1. Sign up\n2. Log in\n3. Change password\n4. exit"));
